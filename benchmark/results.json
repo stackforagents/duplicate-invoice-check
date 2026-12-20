@@ -779,24 +779,25 @@
   {
    "id": "business-central",
    "short": "Business Central",
-   "label": "Dynamics 365 Business Central, as documented: no check",
-   "compares": "nothing: the help says external document numbers are not checked",
-   "runner": "none",
+   "label": "Dynamics 365 Business Central, as in Microsoft's published code",
+   "compares": "vendor + vendor invoice number, exact (the number is kept in capitals)",
+   "runner": "exact:supplier+reference:caseless",
    "kind": "documented",
-   "quote_intro": "Microsoft's Business Central help, on external document numbers:",
-   "quote": "Business Central doesn't check if these external document numbers are unique or duplicates.",
-   "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-enter-external-document-numbers",
+   "quote_intro": "Before it posts a purchase invoice, Microsoft's published Business Central code looks for a posted entry of the same vendor with the same vendor invoice number, and stops with:",
+   "quote": "Purchase Invoice ... already exists for this vendor.",
+   "url": "https://github.com/microsoft/BCApps/blob/6b7fee401d83e650746d31f1f5bc37d626d90c82/src/Layers/W1/BaseApp/Purchases/Posting/PurchPost.Codeunit.al#L7685-L7702",
+   "note": "Its help pages on external document numbers do not describe this check, so this row follows the code.",
    "scored": true,
    "result": {
-    "flagged": 0,
-    "found": 0,
+    "flagged": 66,
+    "found": 66,
     "planted": 140,
     "false_alarms": 0,
-    "precision": 0,
-    "recall": 0,
+    "precision": 1,
+    "recall": 0.471,
     "value_planted": 463969.85,
-    "value_found": 0,
-    "value_recall": 0,
+    "value_found": 229009.85,
+    "value_recall": 0.494,
     "by_kind": {
      "resend-new-number": {
       "planted": 20,
@@ -805,8 +806,8 @@
      },
      "number-variant": {
       "planted": 20,
-      "found": 0,
-      "recall": 0
+      "found": 6,
+      "recall": 0.3
      },
      "supplier-variant": {
       "planted": 20,
@@ -815,8 +816,8 @@
      },
      "credit-cancelled-resent": {
       "planted": 20,
-      "found": 0,
-      "recall": 0
+      "found": 20,
+      "recall": 1
      },
      "resend-outside-30-days": {
       "planted": 20,
@@ -825,13 +826,13 @@
      },
      "same-number-amount-corrected": {
       "planted": 20,
-      "found": 0,
-      "recall": 0
+      "found": 20,
+      "recall": 1
      },
      "entered-twice-same-day": {
       "planted": 20,
-      "found": 0,
-      "recall": 0
+      "found": 20,
+      "recall": 1
      }
     },
     "false_alarms_by_trap": {

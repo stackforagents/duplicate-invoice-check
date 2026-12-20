@@ -57,7 +57,7 @@ MIT.
 
 ## The benchmark
 
-`benchmark/` holds a public benchmark for duplicate-invoice detection: one synthetic year of a purchase ledger (`ledger.csv`, regenerated from a seed by `generate.js`), the answer key (`key.json`: 120 planted duplicates of six kinds and the planted traps that are not duplicates), a scorer (`score.js`: precision, recall, recall per kind, false alarms per trap kind) and the committed results (`results.json`).
+`benchmark/` holds a public benchmark for duplicate-invoice detection: one synthetic year of a purchase ledger (`ledger.csv`, regenerated from a seed by `generate.js`), the answer key (`key.json`: 140 planted duplicates of seven kinds and the planted traps that are not duplicates), a scorer (`score.js`: precision, recall, recall per kind, false alarms per trap kind) and the committed results (`results.json`).
 
 ```sh
 node benchmark/generate.js --seed 23        # rebuilds ledger.csv and key.json, byte for byte
